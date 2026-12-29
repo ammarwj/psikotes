@@ -42,7 +42,7 @@ Saat pertama kali dijalankan, terminal menampilkan link untuk membuat kata sandi
 1. Masuk dengan kata sandi di `/admin`.
 2. Buat **sesi tes**, misalnya "Rekrutmen Januari". Kodenya bisa diisi sendiri (6 sampai 20 huruf atau angka) atau dibuat otomatis.
 3. Klik **Salin undangan**, lalu kirim ke semua peserta. Isinya link dan kode. Linknya selalu sama, dan kode menentukan sesinya.
-4. Pantau status setiap peserta di halaman sesi: belum mulai, sedang mengerjakan, atau selesai.
+4. Pantau status setiap peserta di halaman sesi: belum mulai, sedang mengerjakan, atau selesai. Daftarnya diperbarui otomatis.
 5. Klik **Lihat hasil**, centang lembar yang ingin dicetak, lalu klik **Cetak atau simpan PDF**.
 6. Klik **Tutup sesi** kalau sudah tidak menerima peserta baru. Yang sudah masuk tetap bisa menyelesaikan tesnya.
 
@@ -52,8 +52,9 @@ Peserta yang dibuat sebelum ada kode tes tersimpan di **Peserta sebelumnya**, da
 
 1. Buka link, lalu masukkan email dan kode. Yang baru pertama masuk juga mengisi nama dan pendidikan terakhir (boleh dikosongkan).
 2. Pilih satu dari dua pernyataan di setiap soal. Semua soal wajib dijawab.
-3. Jawaban tersimpan otomatis. Kalau terputus, masuk lagi dengan email dan kode yang sama, dari perangkat mana pun.
-4. Klik **Kirim jawaban**. Setelah itu jawaban tidak bisa diubah, dan peserta tidak melihat hasilnya. Satu email hanya bisa mengerjakan sekali di setiap sesi.
+3. Periksa atau ubah jawaban kapan saja lewat lembar jawaban, dengan memilih nomornya.
+4. Jawaban tersimpan otomatis. Kalau terputus, masuk lagi dengan email dan kode yang sama, dari perangkat mana pun.
+5. Klik **Kirim jawaban**. Setelah itu jawaban tidak bisa diubah, dan peserta tidak melihat hasilnya. Satu email hanya bisa mengerjakan sekali di setiap sesi.
 
 ## Cara PAPI dihitung
 
@@ -84,7 +85,7 @@ psikotes/
 │   ├── html.js            Pengaman teks sebelum masuk ke HTML
 │   ├── public/            CSS dan JavaScript untuk browser
 │   │   ├── gaya.css
-│   │   ├── admin.js       Salin undangan dan cetak
+│   │   ├── admin.js       Salin undangan, pantau peserta, dan cetak
 │   │   ├── tes.js         Pengerjaan PAPI
 │   │   └── subtes.js      Pengerjaan tes berwaktu (IST)
 │   └── tes/

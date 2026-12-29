@@ -45,7 +45,8 @@ export function bukaDb(folder) {
   const q = {
     buatAcara: db.prepare('INSERT INTO acara (nama, tes, kode, dibuat) VALUES (?, ?, ?, ?)'),
     semuaAcara: db.prepare(`
-      SELECT acara.*, count(sesi.token) AS peserta, count(sesi.selesai) AS selesai
+      SELECT acara.*, count(sesi.token) AS peserta, count(sesi.selesai) AS selesai,
+        count(CASE WHEN sesi.selesai IS NULL AND (sesi.mulai IS NOT NULL OR sesi.batas IS NOT NULL OR sesi.bagian > 0) THEN 1 END) AS berjalan
       FROM acara LEFT JOIN sesi ON sesi.acara = acara.id GROUP BY acara.id ORDER BY acara.id DESC`),
     acara: db.prepare('SELECT * FROM acara WHERE id = ?'),
     acaraKode: db.prepare('SELECT * FROM acara WHERE kode = ?'),

@@ -30,3 +30,16 @@ for (const tombol of document.querySelectorAll('[data-salin]')) {
     }
   });
 }
+
+// Daftar peserta diperbarui sendiri selama tes berlangsung.
+const pantau = document.getElementById('pantau');
+async function perbarui() {
+  // Jangan mengganti daftar yang sedang dipakai, misalnya saat konfirmasi hapus terbuka.
+  if (document.hidden || pantau.querySelector('details[open]') || pantau.contains(document.activeElement)) return;
+  const r = await fetch(location.href);
+  if (r.redirected) return location.reload(); // login sudah berakhir
+  if (!r.ok) return;
+  const baru = new DOMParser().parseFromString(await r.text(), 'text/html').getElementById('pantau');
+  if (baru && !pantau.querySelector('details[open]')) pantau.innerHTML = baru.innerHTML;
+}
+if (pantau && location.pathname !== '/admin/sesi/lama') setInterval(() => perbarui().catch(() => {}), 10_000);

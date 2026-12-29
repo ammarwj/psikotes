@@ -22,10 +22,12 @@ cat ~/.ssh/psikotes.pub
 
 Salin hasilnya ke GitHub: repositori `psikotes` > **Settings** > **Deploy keys** > **Add deploy key**. Biarkan *Allow write access* tidak dicentang.
 
-**2. Ambil kodenya.**
+**2. Ambil kodenya** ke `/opt/psikotes`.
 
 ```sh
-git clone -c core.sshCommand="ssh -i ~/.ssh/psikotes -o IdentitiesOnly=yes" git@github.com:ammarwj/psikotes.git ~/psikotes
+sudo mkdir -p /opt/psikotes
+sudo chown "$USER" /opt/psikotes
+git clone -c core.sshCommand="ssh -i ~/.ssh/psikotes -o IdentitiesOnly=yes" git@github.com:ammarwj/psikotes.git /opt/psikotes
 ```
 
 Kunci itu hanya dipakai untuk project ini, jadi akses Git aplikasi lain di VPS tidak berubah.
@@ -33,7 +35,7 @@ Kunci itu hanya dipakai untuk project ini, jadi akses Git aplikasi lain di VPS t
 **3. Pasang.**
 
 ```sh
-cd ~/psikotes
+cd /opt/psikotes
 ./install.sh
 ```
 
@@ -64,7 +66,7 @@ git push
 **2. Di VPS:**
 
 ```sh
-cd ~/psikotes
+cd /opt/psikotes
 ./update.sh
 ```
 
@@ -76,7 +78,7 @@ Jangan mengubah kode langsung di VPS, karena `git pull` bisa menolaknya.
 
 ## Perawatan
 
-Semua perintah dijalankan di `~/psikotes`.
+Semua perintah dijalankan di `/opt/psikotes`.
 
 | Keperluan | Perintah |
 |---|---|
@@ -106,8 +108,8 @@ Di laptop, dari folder project (ganti `USER@IP_VPS` dengan login VPS):
 
 ```sh
 sqlite3 data/psikotes.db ".backup 'pindahan.db'"
-ssh USER@IP_VPS 'mkdir -p psikotes/cadangan'
-scp pindahan.db USER@IP_VPS:psikotes/cadangan/
+ssh USER@IP_VPS 'mkdir -p /opt/psikotes/cadangan'
+scp pindahan.db USER@IP_VPS:/opt/psikotes/cadangan/
 rm pindahan.db
 ```
 
@@ -128,7 +130,7 @@ Buka link paling bawah di log. Data peserta tidak terpengaruh.
 `install.sh` akan berhenti dan memberi tahu kalau port 80 dipakai container. Pasang secara manual:
 
 1. Cari nama jaringan nginx: `docker inspect NAMA_CONTAINER_NGINX --format '{{json .NetworkSettings.Networks}}'`
-2. Buat `compose.override.yml` di `~/psikotes`:
+2. Buat `compose.override.yml` di `/opt/psikotes`:
 
    ```yaml
    services:

@@ -1,5 +1,6 @@
 // Daftar tes. Setiap tes punya:
 //   nama, rilis, jawabanAwal, kemajuan(sesi), hasil(sesi) -> { gambar, tabel, lampiran? }
+//   terjawab?(sesi): jumlah soal terjawab, untuk tes yang punya `soal`
 //   lampiran: daftar { judul, catatan, gambar } atau { judul, catatan, isi } untuk isi selebar halaman
 // Tes satu bagian (PAPI) punya `soal`; tes berwaktu per bagian (IST) punya `subtes`.
 import { readFileSync } from 'node:fs';
@@ -18,8 +19,10 @@ export const TES = {
       'Pilihlah satu pernyataan dari setiap pasangan yang Anda rasakan paling mendekati gambaran diri Anda, atau yang paling menunjukkan perasaan Anda.',
     soal: JSON.parse(readFileSync(new URL('./papi/soal.json', import.meta.url), 'utf8')),
     jawabanAwal: '-'.repeat(90),
+    terjawab: (sesi) => sesi.jawaban.replaceAll('-', '').length,
     kemajuan(sesi) {
-      const terjawab = sesi.jawaban.replaceAll('-', '').length;
+      const terjawab = this.terjawab(sesi);
+      if (terjawab === 90) return 'Semua terjawab, belum dikirim';
       return terjawab ? `Mengerjakan, ${terjawab} dari 90` : 'Belum mulai';
     },
     hasil(sesi) {

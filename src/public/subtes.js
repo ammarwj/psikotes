@@ -38,7 +38,7 @@ function buka(i) {
   $('nomor').textContent = `Soal ${soal[i].no}`;
   $('tanya').textContent = soal[i].teks;
   pilihan.forEach((p, n) => {
-    p.textContent = soal[i].opsi[n];
+    p.querySelector('.teks').textContent = soal[i].opsi[n];
     p.setAttribute('aria-pressed', String(jawaban[i] === p.dataset.pilih));
   });
   for (const d of digit) d.setAttribute('aria-pressed', String(jawaban[i].includes(d.dataset.digit)));

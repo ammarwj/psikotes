@@ -20,7 +20,7 @@ let gagal = 0;
 let tungguSampai = 0;
 
 const berkas = Object.fromEntries(
-  [['gaya.css', 'text/css'], ['tes.js', 'text/javascript'], ['subtes.js', 'text/javascript'], ['admin.js', 'text/javascript']].map(([n, tipe]) => [
+  [['gaya.css', 'text/css'], ['tes.js', 'text/javascript'], ['subtes.js', 'text/javascript'], ['admin.js', 'text/javascript'], ['ikon.svg', 'image/svg+xml']].map(([n, tipe]) => [
     `/${n}`,
     { tipe, isi: readFileSync(new URL(`./public/${n}`, import.meta.url)) },
   ]),

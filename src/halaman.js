@@ -4,6 +4,8 @@ import { DIGIT } from './tes/ist/index.js';
 const ZONA = 'Asia/Jakarta';
 const tanggal = (iso) =>
   new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: ZONA });
+const tanggalPendek = (iso) =>
+  new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: ZONA });
 const jam = (iso) =>
   `${new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: ZONA })} WIB`;
 
@@ -11,14 +13,20 @@ function kerangka(judul, isi, { kelas = '', skrip = '' } = {}) {
   return `<!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><meta name="referrer" content="same-origin">
-<title>${e(judul)}</title><link rel="stylesheet" href="/gaya.css"></head>
+<title>${e(judul)}</title><link rel="icon" href="/ikon.svg"><link rel="stylesheet" href="/gaya.css"></head>
 <body class="${kelas}">${isi}${skrip ? `<script src="/${skrip}" defer></script>` : ''}</body></html>`;
 }
 
 export const pesan = (judul, teks) =>
   kerangka(judul, `<main class="sempit"><h1>${e(judul)}</h1><p>${e(teks)}</p></main>`);
 
-export const terkirim = () => pesan('Jawaban sudah terkirim', 'Terima kasih. Anda boleh menutup halaman ini.');
+const bulat = (keadaan = '', isi = '') => `<span class="bulat ${keadaan}" aria-hidden="true">${isi}</span>`;
+
+export const terkirim = () =>
+  kerangka(
+    'Jawaban sudah terkirim',
+    `<main class="sempit">${bulat('isi', '✓')}<h1>Jawaban sudah terkirim</h1><p>Terima kasih sudah menyelesaikan tes ini. Anda boleh menutup halaman ini.</p></main>`,
+  );
 
 export function sandi({ baru, kode = '', galat = '' }) {
   const judul = baru ? 'Buat kata sandi' : 'Masuk';
@@ -38,14 +46,15 @@ export function sandi({ baru, kode = '', galat = '' }) {
 export function masukTes({ email = '', kode = '', galat = '' } = {}) {
   return kerangka(
     'Masuk tes',
-    `<main class="sempit"><h1>Masuk tes</h1><p>Gunakan kode yang Anda terima dari penyelenggara.</p>
+    `<main class="sempit"><h1>Masuk tes</h1><p>Isi email Anda dan kode dari penyelenggara.</p>
     <form method="post" action="/masuk">
     <label for="email">Email</label>
     <input id="email" name="email" type="email" required maxlength="200" autocomplete="email" value="${e(email)}"${email ? '' : ' autofocus'}>
     <label for="kode">Kode tes</label>
     <input id="kode" name="kode" class="kode" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${e(kode)}"${email ? ' autofocus' : ''}>
     ${galat ? `<p class="galat" role="alert">${e(galat)}</p>` : ''}
-    <button>Masuk</button></form></main>`,
+    <button class="utama">Masuk</button></form>
+    <p class="bawah">Tes Anda terputus? Masuk lagi dengan email dan kode yang sama untuk melanjutkan.</p></main>`,
   );
 }
 
@@ -60,7 +69,7 @@ export function isiIdentitas({ acara, email, nama = '', galat = '' }) {
     <input id="pendidikan" name="pendidikan" maxlength="100" placeholder="Boleh dikosongkan">
     ${galat ? `<p class="galat" role="alert">${e(galat)}</p>` : ''}
     <p class="catatan">Nama, email, dan jawaban Anda disimpan untuk tes ini dan hanya bisa dilihat penyelenggara.</p>
-    <button>Lanjut ke petunjuk</button></form>
+    <button class="utama">Lanjut ke petunjuk</button></form>
     <p class="bawah"><a href="/">Ganti email</a></p></main>`,
   );
 }
@@ -68,22 +77,28 @@ export function isiIdentitas({ acara, email, nama = '', galat = '' }) {
 const kepala = (judul, kembali = '') =>
   `<header><div>${kembali}<h1>${e(judul)}</h1></div><form method="post" action="/admin/keluar"><button class="sekunder">Keluar</button></form></header>`;
 
+// Satu bulatan per peserta: hitam sudah selesai, separuh sedang mengerjakan, kosong belum mulai.
+const deretan = ({ peserta, selesai, berjalan }) =>
+  peserta > 40
+    ? ''
+    : `<div class="titik">${bulat('isi').repeat(selesai)}${bulat('separuh').repeat(berjalan)}${bulat().repeat(peserta - selesai - berjalan)}</div>`;
+
 export function daftarAcara({ acara, lama, tes, tersedia, alamat, isian = {}, galat = '' }) {
   const lokal = /^https?:\/\/(localhost|127\.0\.0\.1)(:|$)/.test(alamat);
   const baris = acara
     .map(
       (a) => `<tr><td><strong><a href="/admin/sesi/${a.id}">${e(a.nama)}</a></strong><span>${e(tes[a.tes].nama)}, ${tanggal(a.dibuat)}</span></td>
-      <td><span class="kode">${e(a.kode)}</span></td><td>${a.peserta ? `${a.selesai} dari ${a.peserta} selesai` : 'Belum ada peserta'}</td><td>${a.buka ? 'Dibuka' : 'Ditutup'}</td></tr>`,
+      <td><span class="kode">${e(a.kode)}</span></td><td>${a.peserta ? `${deretan(a)}${a.selesai} dari ${a.peserta} selesai` : 'Belum ada peserta'}</td><td>${a.buka ? 'Dibuka' : 'Ditutup'}</td></tr>`,
     )
     .join('');
   return kerangka(
     'Sesi tes',
     `<main class="lebar">${kepala('Sesi tes')}
     <section class="link"><h2>Link untuk semua peserta</h2>
-      <div class="baris"><a href="/">${e(alamat)}</a><button type="button" class="sekunder" data-salin="${e(alamat)}">Salin link</button></div>
+      <div class="baris"><a class="alamat" href="/">${e(alamat.replace(/^https?:\/\//, ''))}</a><button type="button" class="sekunder" data-salin="${e(alamat)}">Salin link</button></div>
       <p>Link ini selalu sama. Kode menentukan sesi yang diikuti peserta.${lokal ? ' <strong>Alamat ini hanya bisa dibuka di komputer ini.</strong>' : ''}</p></section>
+    <details class="baru"${acara.length && !galat ? '' : ' open'}><summary>Buat sesi baru</summary>
     <form class="tambah" method="post" action="/admin/sesi">
-      <h2>Buat sesi baru</h2>
       <div class="kolom"><div><label for="nama">Nama sesi</label><input id="nama" name="nama" required maxlength="100" placeholder="Rekrutmen Januari" value="${e(isian.nama ?? '')}"></div>
       <div><label for="kode">Kode</label><input id="kode" name="kode" class="kode" maxlength="20" autocomplete="off" placeholder="Otomatis" value="${e(isian.kode ?? '')}" aria-describedby="bantuan"></div>
       ${
@@ -94,7 +109,7 @@ export function daftarAcara({ acara, lama, tes, tersedia, alamat, isian = {}, ga
       <p id="bantuan">Kosongkan kode supaya dibuat otomatis. Kode sendiri terdiri dari 6 sampai 20 huruf atau angka.</p>
       ${galat ? `<p class="galat" role="alert">${e(galat)}</p>` : ''}
       <div><button>Buat sesi</button></div>
-    </form>
+    </form></details>
     ${
       baris
         ? `<table class="peserta"><thead><tr><th>Sesi</th><th>Kode</th><th>Peserta</th><th>Status</th></tr></thead><tbody>${baris}</tbody></table>`
@@ -108,12 +123,18 @@ export function daftarAcara({ acara, lama, tes, tersedia, alamat, isian = {}, ga
 export function detailAcara({ acara, peserta, tes, alamat }) {
   const baris = peserta
     .map((s) => {
-      const status = s.selesai ? `Selesai ${tanggal(s.selesai)}, ${jam(s.selesai)}` : tes[s.tes].kemajuan(s);
+      const terjawab = s.selesai ? 0 : (tes[s.tes].terjawab?.(s) ?? 0);
+      const status = s.selesai
+        ? `Selesai<span>${tanggalPendek(s.selesai)}, ${jam(s.selesai)}</span>`
+        : `${tes[s.tes].kemajuan(s)}${terjawab ? `<progress max="${tes[s.tes].soal.length}" value="${terjawab}" aria-hidden="true"></progress>` : ''}`;
       return `<tr><td><strong>${e(s.nama)}</strong>${s.email ? `<span>${e(s.email)}</span>` : ''}</td>
-      <td>${e(s.keterangan || '-')}</td><td>${status}</td>
+      <td${s.keterangan ? '' : ' class="kosong"'}>${e(s.keterangan || '-')}</td><td>${status}</td>
       <td><div class="aksi">${s.selesai ? `<a class="tombol" href="/admin/hasil/${s.token}">Lihat hasil</a>` : ''}<details><summary>Hapus</summary><form method="post" action="/admin/hapus/${s.token}"><p>Data dan jawaban ${e(s.nama)} akan hilang permanen.</p><button class="bahaya">Hapus permanen</button></form></details></div></td></tr>`;
     })
     .join('');
+  const selesai = peserta.filter((s) => s.selesai).length;
+  const belum = peserta.filter((s) => !s.selesai && tes[s.tes].kemajuan(s) === 'Belum mulai').length;
+  const ringkasan = `<ul class="ringkas"><li>${bulat('isi')}${selesai} selesai</li><li>${bulat('separuh')}${peserta.length - selesai - belum} mengerjakan</li><li>${bulat()}${belum} belum mulai</li>${selesai < peserta.length ? '<li class="otomatis">Diperbarui otomatis</li>' : ''}</ul>`;
   const undangan = acara && `Silakan kerjakan tes di ${alamat}\nKode: ${acara.kode}\nMasuk dengan email Anda. Kalau terputus, masuk lagi dengan email dan kode yang sama.`;
   const judul = acara ? acara.nama : 'Peserta sebelumnya';
   return kerangka(
@@ -127,11 +148,11 @@ export function detailAcara({ acara, peserta, tes, alamat }) {
       ${peserta.length ? '' : `<form method="post" action="/admin/sesi/${acara.id}/hapus"><button class="sekunder">Hapus sesi</button></form>`}</div></section>`
         : ''
     }
-    ${
+    <div id="pantau">${
       baris
-        ? `<table class="peserta"><thead><tr><th>Nama</th><th>Pendidikan</th><th>Status</th><th><span class="tersembunyi">Tindakan</span></th></tr></thead><tbody>${baris}</tbody></table>`
-        : '<p>Belum ada peserta yang masuk. Salin undangan di atas, lalu kirim ke semua peserta.</p>'
-    }</main>`,
+        ? `${ringkasan}<table class="peserta"><thead><tr><th>Nama</th><th>Pendidikan</th><th>Status</th><th><span class="tersembunyi">Tindakan</span></th></tr></thead><tbody>${baris}</tbody></table>`
+        : '<p>Belum ada peserta yang masuk. Salin undangan di atas, lalu kirim ke semua peserta. Nama mereka muncul di sini begitu masuk.</p>'
+    }</div></main>`,
     { skrip: 'admin.js' },
   );
 }
@@ -162,22 +183,34 @@ export function hasil(s, tes) {
   );
 }
 
+const tombolPilih = (h) => `<button type="button" data-pilih="${h}"><span class="bulat">${h}</span><span class="teks"></span></button>`;
+
 export function kerjakan(s, tes) {
   const data = JSON.stringify({ soal: tes.soal, jawaban: s.jawaban, url: `/t/${s.token}` }).replaceAll('<', '\\u003c');
+  const terjawab = tes.terjawab(s);
+  const jumlah = tes.soal.length;
+  const mulai = !terjawab ? 'Mulai mengerjakan' : terjawab < jumlah ? `Lanjutkan dari soal ${s.jawaban.indexOf('-') + 1}` : 'Periksa dan kirim jawaban';
   return kerangka(
     tes.nama,
-    `<main class="tes">
+    `<main class="tes ujian" data-bagian="awal">
     <section id="awal"><h1>Halo, ${e(s.nama)}</h1><p>${e(tes.petunjuk)}</p>
-      <p>Ada ${tes.soal.length} pasang pernyataan. Tidak ada jawaban benar atau salah, dan semuanya perlu dijawab. Jawaban tersimpan otomatis, jadi kalau terputus Anda bisa masuk lagi dengan email dan kode yang sama.</p>
-      <button type="button" id="mulai">Mulai mengerjakan</button></section>
+      <ul class="syarat">
+        <li>${bulat('isi')}<span>Ada ${jumlah} pasang pernyataan, dan semuanya perlu dijawab.${terjawab ? ` <strong>${terjawab} sudah Anda jawab.</strong>` : ''}</span></li>
+        <li>${bulat('isi')}<span>Tidak ada jawaban benar atau salah, dan tidak ada batas waktu.</span></li>
+        <li>${bulat('isi')}<span>Jawaban tersimpan otomatis. Kalau terputus, masuk lagi dengan email dan kode yang sama.</span></li>
+      </ul>
+      <button type="button" class="utama" id="mulai">${mulai}</button></section>
     <section id="kerja" hidden>
-      <div class="maju"><button type="button" class="sekunder" id="mundur">Sebelumnya</button><span id="nomor"></span></div>
-      <progress id="progres" max="${tes.soal.length}" aria-label="Kemajuan"></progress>
+      <div class="maju"><span id="nomor"></span><span id="tersimpan"></span></div>
+      <div id="titik" role="progressbar" aria-label="Soal yang sudah dijawab" aria-valuemin="0" aria-valuemax="${jumlah}"></div>
       <h2 id="tanya" tabindex="-1">Mana yang lebih menggambarkan diri Anda?</h2>
-      <div class="pilihan" role="group" aria-labelledby="tanya"><button type="button" data-pilih="a"></button><button type="button" data-pilih="b"></button></div>
+      <div class="pilihan" role="group" aria-labelledby="tanya">${tombolPilih('a')}${tombolPilih('b')}</div>
+      <div class="maju"><button type="button" class="sekunder" id="mundur">Sebelumnya</button><button type="button" class="sekunder" id="lanjut">Berikutnya</button></div>
+      <p class="petunjuk-tombol">Bisa juga dengan keyboard: tekan A atau B untuk menjawab, dan panah kiri untuk kembali.</p>
     </section>
-    <section id="akhir" hidden><h1 tabindex="-1">Semua soal sudah dijawab</h1><p>Setelah dikirim, jawaban tidak bisa diubah lagi.</p>
-      <div class="baris"><button type="button" id="kirim">Kirim jawaban</button><button type="button" class="sekunder" id="periksa">Kembali ke soal</button></div></section>
+    <section id="akhir" hidden><h1 tabindex="-1">Semua soal sudah dijawab</h1><p>Periksa dulu kalau perlu. Setelah dikirim, jawaban tidak bisa diubah lagi.</p>
+      <div class="baris"><button type="button" class="utama" id="kirim">Kirim jawaban</button><button type="button" class="sekunder" id="periksa">Kembali ke soal</button></div></section>
+    <aside class="lembar-jawab"><h2>Lembar jawaban Anda</h2><p>Pilih nomor untuk mengubah jawabannya.</p><ol id="lembar"></ol></aside>
     <p id="simpan" class="galat" role="status"></p>
     <noscript><p class="galat">Aktifkan JavaScript di browser untuk mengerjakan tes ini.</p></noscript></main>
     <script type="application/json" id="data">${data}</script>`,
@@ -206,13 +239,13 @@ export function petunjukSubtes(s, tes) {
       )
       .join('')}
     <p>Ada ${sub.soal.length} soal dengan waktu <strong>${sub.menit} menit</strong>. Waktu terus berjalan setelah dimulai, walaupun halaman ditutup. Soal boleh dilewati dan dijawab belakangan.</p>
-    <form method="post" action="/t/${s.token}/mulai"><input type="hidden" name="bagian" value="${s.bagian}"><button>Mulai ${sub.menit} menit</button></form></main>`,
+    <form method="post" action="/t/${s.token}/mulai"><input type="hidden" name="bagian" value="${s.bagian}"><button class="utama">Mulai ${sub.menit} menit</button></form></main>`,
   );
 }
 
 const ISIAN = {
   pilihan: () =>
-    `<div class="pilihan rapat" role="group" aria-labelledby="tanya">${[...huruf].map((h) => `<button type="button" data-pilih="${h}"></button>`).join('')}</div>`,
+    `<div class="pilihan rapat" role="group" aria-labelledby="tanya">${[...huruf].map(tombolPilih).join('')}</div>`,
   angka: () =>
     `<div class="angka" role="group" aria-labelledby="tanya">${[...DIGIT].map((d) => `<button type="button" data-digit="${d}">${d}</button>`).join('')}</div>`,
   teks: () => '<input id="isian" class="isian" type="text" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false" aria-labelledby="tanya">',
