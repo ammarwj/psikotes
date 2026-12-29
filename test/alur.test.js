@@ -60,7 +60,11 @@ test('banyak peserta memakai satu link dan satu kode', async () => {
   const daftar = await (await admin(sesi)).text();
   assert.match(daftar, /Orang Satu[^]*Selesai|Selesai[^]*Orang Satu/);
   assert.ok(daftar.includes('dua@contoh.test') && !daftar.includes('Nama Lain'));
-  assert.equal((await admin(link[0].replace('/t/', '/admin/hasil/'))).status, 200);
+  assert.match(daftar, /Mulai \d+ \S+ \d{4}, [\d.]+<\/span><span>Selesai \d+ \S+ \d{4}, [\d.]+</);
+  const hasil = await admin(link[0].replace('/t/', '/admin/hasil/'));
+  assert.equal(hasil.status, 200);
+  // Jam mulai dan selesai hanya ada di daftar peserta, tidak di lembar hasil.
+  assert.doesNotMatch(await hasil.text(), /WIB|Mulai|Selesai \d/);
   assert.equal(lokasi(await minta(sesi)), '/admin/masuk');
 });
 

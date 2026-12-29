@@ -101,7 +101,7 @@ label { font-weight: 600; }
 .bawah { margin-top: 1.75rem; color: var(--pudar); }
 
 /* Pengelola */
-.lebar { max-width: 66rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.lebar { max-width: 74rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 .lebar header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1.5rem; }
 .lebar h1 { margin: 0; overflow-wrap: anywhere; }
 .lebar h2 { margin: 0; font-size: 1.2rem; }
@@ -123,6 +123,7 @@ label { font-weight: 600; }
 .peserta th, .peserta td { padding: .9rem 1.1rem; border-bottom: 1px solid var(--cetak-muda); text-align: left; vertical-align: middle; }
 .peserta th { border-bottom: 1.5px solid var(--pena); color: var(--pena); font-weight: 600; }
 .peserta td > span:not(.kode) { display: block; color: var(--pudar); overflow-wrap: anywhere; }
+.waktu { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .peserta progress { display: block; width: 100%; max-width: 11rem; height: 7px; margin-top: .4rem; }
 .titik { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: .35rem; }
 .titik .bulat { width: 15px; height: 15px; }
@@ -309,19 +310,22 @@ progress::-moz-progress-bar { background: var(--pena); }
 .jawaban .dipilih { color: var(--tinta); font-weight: 700; }
 .jawaban .dipilih .huruf { border-color: var(--pena); background: var(--pena); color: #fff; }
 
+/* Tabel peserta menjadi susunan bertumpuk di HP dan tablet */
+@media (max-width: 60rem) {
+  .peserta thead { display: none; }
+  .peserta tr { display: block; padding: .9rem 1rem; border-bottom: 1px solid var(--cetak); }
+  .peserta .kosong { display: none; }
+  .peserta td { display: block; padding: .15rem 0; border: 0; }
+  .aksi { flex-wrap: wrap; justify-content: flex-start; padding-top: .6rem; }
+}
 @media (max-width: 48rem) {
   .jawaban { columns: 1; }
   .kolom, .kolom:has(select) { grid-template-columns: 1fr; }
   .lembar { grid-template-columns: 1fr; padding: 1.25rem; }
   .roda { order: -1; }
-  .peserta thead { display: none; }
-  .peserta tr { display: block; padding: .9rem 1rem; border-bottom: 1px solid var(--cetak); }
   .ringkas .otomatis { margin-left: 0; }
   .pilihan button { font-size: 1.2rem; }
   .alat { position: static; }
-  .peserta .kosong { display: none; }
-  .peserta td { display: block; padding: .15rem 0; border: 0; }
-  .aksi { flex-wrap: wrap; justify-content: flex-start; padding-top: .6rem; }
 }
 
 @page { size: A4 landscape; margin: 8mm; }

@@ -6,8 +6,12 @@ const tanggal = (iso) =>
   new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: ZONA });
 const tanggalPendek = (iso) =>
   new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: ZONA });
-const jam = (iso) =>
-  `${new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: ZONA })} WIB`;
+const jam = (iso) => new Date(iso).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', timeZone: ZONA });
+
+// Waktu mulai dan selesai hanya untuk pengelola, tidak ikut di lembar hasil.
+const saat = (iso) => `${tanggalPendek(iso)}, ${jam(iso)}`;
+const waktu = ({ mulai, selesai }) =>
+  `${mulai ? `<span>Mulai ${saat(mulai)}</span>` : ''}${selesai ? `<span>Selesai ${saat(selesai)}</span>` : ''}`;
 
 function kerangka(judul, isi, { kelas = '', skrip = '' } = {}) {
   return `<!DOCTYPE html>
@@ -125,10 +129,11 @@ export function detailAcara({ acara, peserta, tes, alamat }) {
     .map((s) => {
       const terjawab = s.selesai ? 0 : (tes[s.tes].terjawab?.(s) ?? 0);
       const status = s.selesai
-        ? `Selesai<span>${tanggalPendek(s.selesai)}, ${jam(s.selesai)}</span>`
+        ? 'Selesai'
         : `${tes[s.tes].kemajuan(s)}${terjawab ? `<progress max="${tes[s.tes].soal.length}" value="${terjawab}" aria-hidden="true"></progress>` : ''}`;
       return `<tr><td><strong>${e(s.nama)}</strong>${s.email ? `<span>${e(s.email)}</span>` : ''}</td>
       <td${s.keterangan ? '' : ' class="kosong"'}>${e(s.keterangan || '-')}</td><td>${status}</td>
+      <td class="waktu${waktu(s) ? '' : ' kosong'}">${waktu(s) || '-'}</td>
       <td><div class="aksi">${s.selesai ? `<a class="tombol" href="/admin/hasil/${s.token}">Lihat hasil</a>` : ''}<details><summary>Hapus</summary><form method="post" action="/admin/hapus/${s.token}"><p>Data dan jawaban ${e(s.nama)} akan hilang permanen.</p><button class="bahaya">Hapus permanen</button></form></details></div></td></tr>`;
     })
     .join('');
@@ -150,7 +155,7 @@ export function detailAcara({ acara, peserta, tes, alamat }) {
     }
     <div id="pantau">${
       baris
-        ? `${ringkasan}<table class="peserta"><thead><tr><th>Nama</th><th>Pendidikan</th><th>Status</th><th><span class="tersembunyi">Tindakan</span></th></tr></thead><tbody>${baris}</tbody></table>`
+        ? `${ringkasan}<table class="peserta"><thead><tr><th>Nama</th><th>Pendidikan</th><th>Status</th><th>Waktu (WIB)</th><th><span class="tersembunyi">Tindakan</span></th></tr></thead><tbody>${baris}</tbody></table>`
         : '<p>Belum ada peserta yang masuk. Salin undangan di atas, lalu kirim ke semua peserta. Nama mereka muncul di sini begitu masuk.</p>'
     }</div></main>`,
     { skrip: 'admin.js' },
@@ -175,7 +180,7 @@ export function hasil(s, tes) {
     ${lampiran
       .map(
         (l) => `<div class="lembar lampiran${l.isi ? ' penuh' : ''}"><section><h2>${e(l.judul)}</h2>
-    <dl>${identitas}<dt>Tanggal</dt><dd>${tanggal(s.selesai)}</dd><dt>Mulai</dt><dd>${s.mulai ? jam(s.mulai) : '-'}</dd><dt>Selesai</dt><dd>${jam(s.selesai)}</dd></dl>
+    <dl>${identitas}<dt>Tanggal</dt><dd>${tanggal(s.selesai)}</dd></dl>
     <p class="catatan">${e(l.catatan)}</p></section>${l.gambar ?? l.isi}</div>`,
       )
       .join('')}</main>`,

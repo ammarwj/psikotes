@@ -42,7 +42,7 @@ Saat pertama kali dijalankan, terminal menampilkan link untuk membuat kata sandi
 1. Masuk dengan kata sandi di `/admin`.
 2. Buat **sesi tes**, misalnya "Rekrutmen Januari". Kodenya bisa diisi sendiri (6 sampai 20 huruf atau angka) atau dibuat otomatis.
 3. Klik **Salin undangan**, lalu kirim ke semua peserta. Isinya link dan kode. Linknya selalu sama, dan kode menentukan sesinya.
-4. Pantau status setiap peserta di halaman sesi: belum mulai, sedang mengerjakan, atau selesai. Daftarnya diperbarui otomatis.
+4. Pantau status setiap peserta di halaman sesi: belum mulai, sedang mengerjakan, atau selesai. Daftarnya diperbarui otomatis, lengkap dengan waktu mulai dan selesai. Waktu itu tidak ikut di lembar hasil.
 5. Klik **Lihat hasil**, centang lembar yang ingin dicetak, lalu klik **Cetak atau simpan PDF**.
 6. Klik **Tutup sesi** kalau sudah tidak menerima peserta baru. Yang sudah masuk tetap bisa menyelesaikan tesnya.
 
