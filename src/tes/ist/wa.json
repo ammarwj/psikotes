@@ -1,0 +1,28 @@
+{
+  "contoh": [
+    {"teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Meja", "Kursi", "Burung", "Lemari", "Tempat tidur"], "kunci": "c", "alasan": "Meja, kursi, lemari, dan tempat tidur adalah perabot rumah, sedangkan burung bukan."},
+    {"teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Duduk", "Berbaring", "Berdiri", "Berjalan", "Berjongkok"], "kunci": "d", "alasan": "Pada kata yang lain orang tidak berpindah tempat, sedangkan berjalan berarti bergerak."}
+  ],
+  "soal": [
+    {"no": 21, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Lingkaran", "Panah", "Elips", "Busur", "Lengkungan"]},
+    {"no": 22, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Mengetuk", "Memaki", "Menjahit", "Menggergaji", "Memukul"]},
+    {"no": 23, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Lebar", "Keliling", "Luas", "Isi", "Panjang"]},
+    {"no": 24, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Mengikat", "Menyatukan", "Melepaskan", "Mengaitkan", "Melekatkan"]},
+    {"no": 25, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Arah", "Timur", "Perjalanan", "Tujuan", "Selatan"]},
+    {"no": 26, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Jarak", "Perpisahan", "Tugas", "Batas", "Perceraian"]},
+    {"no": 27, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Saringan", "Kelambu", "Payung", "Tapisan", "Jala"]},
+    {"no": 28, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Putih", "Pucat", "Buram", "Kasar", "Berkilauan"]},
+    {"no": 29, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Bis", "Pesawat terbang", "Sepeda motor", "Sepeda", "Kapal api"]},
+    {"no": 30, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Biola", "Seruling", "Clarinet", "Terompet", "Saxophone"]},
+    {"no": 31, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Bergelombang", "Kasar", "Berduri", "Licin", "Lurus"]},
+    {"no": 32, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Jam", "Kompas", "Penunjuk jalan", "Bintang utara", "Arah"]},
+    {"no": 33, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Kebijaksanaan", "Pendidikan", "Perencanaan", "Penempatan", "Pengarahan"]},
+    {"no": 34, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Bermotor", "Berjalan", "Berlayar", "Bersepeda", "Berkuda"]},
+    {"no": 35, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Gambar", "Lukisan", "Potret", "Patung", "Ukiran"]},
+    {"no": 36, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Panjang", "Lonjong", "Runcing", "Bulat", "Bersudut"]},
+    {"no": 37, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Kunci", "Palang pintu", "Grendel", "Gunting", "Obeng"]},
+    {"no": 38, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Jembatan", "Batas", "Perkawinan", "Pagar", "Masyarakat"]},
+    {"no": 39, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Mengetam", "Memahat", "Mengasah", "Melicinkan", "Menggosok"]},
+    {"no": 40, "teks": "Kata mana yang tidak memiliki kesamaan dengan keempat kata lainnya?", "opsi": ["Batu", "Baja", "Bulu", "Karet", "Kayu"]}
+  ]
+}

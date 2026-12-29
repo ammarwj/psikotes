@@ -1,0 +1,12 @@
+{
+  "name": "psikotes",
+  "version": "1.0.0",
+  "description": "Tes psikologi online dengan hasil otomatis",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

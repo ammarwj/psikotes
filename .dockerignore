@@ -1,0 +1,5 @@
+# Hanya kode aplikasi yang masuk image. Data peserta (data/, referensi/) tidak pernah ikut.
+*
+!package.json
+!src
+**/.DS_Store

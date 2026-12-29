@@ -1,0 +1,24 @@
+{
+  "contoh": [
+    {"teks": "Ayam – itik", "kunci": "burung", "alasan": "Ayam dan itik sama-sama termasuk burung."},
+    {"teks": "Gaun – celana", "kunci": "pakaian", "alasan": "Gaun dan celana sama-sama termasuk pakaian."}
+  ],
+  "soal": [
+    {"no": 61, "teks": "Mawar – melati"},
+    {"no": 62, "teks": "Mata – telinga"},
+    {"no": 63, "teks": "Gula – intan"},
+    {"no": 64, "teks": "Hujan – salju"},
+    {"no": 65, "teks": "Pengantar surat – telepon"},
+    {"no": 66, "teks": "Kamera – kaca mata"},
+    {"no": 67, "teks": "Lambung – usus"},
+    {"no": 68, "teks": "Banyak – sedikit"},
+    {"no": 69, "teks": "Telur – benih"},
+    {"no": 70, "teks": "Bendera – lencana"},
+    {"no": 71, "teks": "Rumput – gajah"},
+    {"no": 72, "teks": "Ember – kantong"},
+    {"no": 73, "teks": "Awal – akhir"},
+    {"no": 74, "teks": "Kikir – boros"},
+    {"no": 75, "teks": "Penawaran – permintaan"},
+    {"no": 76, "teks": "Atas – bawah"}
+  ]
+}

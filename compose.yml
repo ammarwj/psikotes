@@ -1,0 +1,27 @@
+name: psikotes
+
+services:
+  app:
+    build: .
+    image: psikotes
+    container_name: psikotes
+    init: true
+    restart: unless-stopped
+    environment:
+      ALAMAT: ${ALAMAT:-https://psikotes.berani.site}
+    ports:
+      # Hanya untuk nginx di VPS yang sama. Jangan hapus 127.0.0.1: port Docker melewati firewall ufw.
+      - "127.0.0.1:${PORT_VPS:-3007}:3000"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+volumes:
+  data:

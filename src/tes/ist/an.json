@@ -1,0 +1,28 @@
+{
+  "contoh": [
+    {"teks": "hutan : pohon = tembok : ?", "opsi": ["Batu bata", "Rumah", "Semen", "Putih", "Dinding"], "kunci": "a", "alasan": "Hutan terdiri atas pohon-pohon, dan tembok terdiri atas batu bata."},
+    {"teks": "gelap : terang = basah : ?", "opsi": ["Hujan", "Hari", "Lembab", "Angin", "Kering"], "kunci": "e", "alasan": "Gelap adalah lawan dari terang, dan lawan dari basah adalah kering."}
+  ],
+  "soal": [
+    {"no": 41, "teks": "menemukan : menghilangkan = mengingat : ?", "opsi": ["Menghafal", "Mengenal", "Melupakan", "Berpikir", "Memimpikan"]},
+    {"no": 42, "teks": "bunga : jambangan = burung : ?", "opsi": ["Sarang", "Langit", "Pagar", "Pohon", "Sangkar"]},
+    {"no": 43, "teks": "kereta api : rel = otobis : ?", "opsi": ["Roda", "Poros", "Ban", "Jalan raya", "Kecepatan"]},
+    {"no": 44, "teks": "perak : emas = cincin : ?", "opsi": ["Arloji", "Berlian", "Permata", "Gelang", "Platina"]},
+    {"no": 45, "teks": "lingkaran : bola = bujur sangkar : ?", "opsi": ["Bentuk", "Gambar", "Segi empat", "Kubus", "Piramida"]},
+    {"no": 46, "teks": "saran : keputusan = merundingkan : ?", "opsi": ["Menawarkan", "Menentukan", "Menilai", "Menimbang", "Merenungkan"]},
+    {"no": 47, "teks": "lidah : asam = hidung : ?", "opsi": ["Mencium", "Bernafas", "Mengecap", "Tengik", "Asin"]},
+    {"no": 48, "teks": "darah : pembuluh = air : ?", "opsi": ["Pintu air", "Sungai", "Talang", "Hujan", "Ember"]},
+    {"no": 49, "teks": "saraf : penyalur = pupil : ?", "opsi": ["Penyinaran", "Mata", "Melihat", "Cahaya", "Pelindung"]},
+    {"no": 50, "teks": "pengantar surat : telegram = pandai besi : ?", "opsi": ["Palu godam", "Pedagang besi", "Api", "Tukang emas", "Besi tempa"]},
+    {"no": 51, "teks": "buta : warna = tuli : ?", "opsi": ["Pendengaran", "Mendengar", "Nada", "Kata", "Telinga"]},
+    {"no": 52, "teks": "makanan : bumbu = ceramah : ?", "opsi": ["Penghinaan", "Pidato", "Kelakar", "Kesan", "Ayat"]},
+    {"no": 53, "teks": "marah : emosi = duka cita : ?", "opsi": ["Suka cita", "Sakit hati", "Suasana hati", "Sedih", "Rindu"]},
+    {"no": 54, "teks": "mantel : jubah = wool : ?", "opsi": ["Bahan sandang", "Domba", "Sutera", "Jas", "Tekstil"]},
+    {"no": 55, "teks": "ketinggian puncak : tekanan udara = ketinggian nada : ?", "opsi": ["Garpu tala", "Sopran", "Nyanyian", "Panjang senar", "Suara"]},
+    {"no": 56, "teks": "negara : revolusi = hidup : ?", "opsi": ["Biologi", "Keturunan", "Mutasi", "Seleksi", "Ilmu hewan"]},
+    {"no": 57, "teks": "kekurangan : penemuan = panas : ?", "opsi": ["Haus", "Katulistiwa", "Es", "Matahari", "Dingin"]},
+    {"no": 58, "teks": "kayu : diketam = besi : ?", "opsi": ["Dipalu", "Digergaji", "Dituang", "Dikikir", "Ditempa"]},
+    {"no": 59, "teks": "olahragawan : lembing = cendekiawan : ?", "opsi": ["Perpustakaan", "Penelitian", "Karya", "Studi", "Mikroskop"]},
+    {"no": 60, "teks": "keledai : kuda pacuan = pembakaran : ?", "opsi": ["Pemadam", "Obor", "Letupan", "Korek api", "Lautan api"]}
+  ]
+}

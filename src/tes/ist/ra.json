@@ -1,0 +1,28 @@
+{
+  "contoh": [
+    {"teks": "Sebatang pensil harganya 25 rupiah. Berapakah harga 3 batang?", "kunci": "75", "alasan": "Tekan angka 7 dan 5."},
+    {"teks": "Dengan sepeda Husin dapat mencapai 15 km dalam waktu 1 jam. Berapa km yang dapat ia capai dalam waktu 4 jam?", "kunci": "60", "alasan": "Tekan angka 6 dan 0."}
+  ],
+  "soal": [
+    {"no": 77, "teks": "Jika seorang anak memiliki 50 rupiah dan memberikan 15 rupiah kepada orang lain, Berapa rupiahkah yang masih tinggal padanya?"},
+    {"no": 78, "teks": "Berapa kmkah jarak yang dapat ditempuh oleh kereta api dalam waktu 7 jam, jika kecepatan kereta 40 km/jam?"},
+    {"no": 79, "teks": "15 peti buah-buahan beratnya 250 kg dan setiap peti kosong beratnya 3 kg, berapakah berat buah-buahan itu?"},
+    {"no": 80, "teks": "Seseorang mempunyai persediaan rumput yang cukup untuk 7 ekor kuda selama 78 hari. Berapa harikah persediaan itu cukup untuk 21 ekor kuda?"},
+    {"no": 81, "teks": "3 batang coklat harganya Rp 5,- berapa batangkah yang dapat dibeli dengan Rp 50,-?"},
+    {"no": 82, "teks": "Seorang dapat berjalan 1,75 m dalam ¼ detik. Berapakah jarak yang dapat ditempuh dalam waktu 10 detik?"},
+    {"no": 83, "teks": "Jika sebuah batu terletak 15 m sebelah selatan dari sebuah pohon dan pohon itu berada 30 m di sebelah selatan dari sebuah rumah, berapa meterkah jarak antara batu dan rumah itu?"},
+    {"no": 84, "teks": "Jika 4½ m bahan sandang harganya Rp 90,-. Berapa harga 2½ m?"},
+    {"no": 85, "teks": "7 orang dapat menyelesaikan pekerjaan dalam 6 hari, berapa orangkah yang diperlukan untuk menyelesaikan pekerjaan itu dalam ½ hari?"},
+    {"no": 86, "teks": "Karena dipanaskan kawat yang panjangnya 40 cm akan menambah menjadi 52 cm setelah pemanasan. Berapakah panjangnya kawat yang berukuran 72 m?"},
+    {"no": 87, "teks": "Suatu pabrik dapat menghasilkan 304 batang pensil dalam waktu 8 jam. Berapa batangkah dihasilkan dalam waktu ½ jam?"},
+    {"no": 88, "teks": "Untuk suatu campuran diperlukan 2 bagian perak dan 3 bagian timah. Berapa gramkah perak yang diperlukan untuk mendapatkan campuran itu yang beratnya 15 gram?"},
+    {"no": 89, "teks": "Untuk setiap Rp 3,- yang dimiliki Sidin, Hamid memiliki Rp 5,-. Jika mereka bersama memiliki Rp 120,-. Berapa rupiahkah yang dimiliki Hamid?"},
+    {"no": 90, "teks": "Mesin A menenun 60 m kain, sedangkan mesin B menenun 40 m. berapa meterkah yang ditenun mesin A, jika mesin B menenun 60 m?"},
+    {"no": 91, "teks": "Seorang membelikan 1/10 dari uangnya untuk perangko, dan 4 kali jumlah itu untuk alat tulis. Sisa uangnya masih Rp 60,-. Berapa rupiahkah uang semula?"},
+    {"no": 92, "teks": "Di dalam 2 peti terdapat 43 buah piring. Di dalam peti yang satu terdapat 9 buah piring lebih banyak dari peti yang lain. Berapa buah piring terdapat dalam peti yang lebih kecil?"},
+    {"no": 93, "teks": "Suatu lembaran kain yang panjangnya 60 cm harus dibagi sedemikian rupa sehingga panjangnya satu bagian adalah 2/3 dari bagian yang lain. Berapakah panjang bagian yang terpendek?"},
+    {"no": 94, "teks": "Suatu perusahaan mengekspor ¾ dari hasil produksinya dan menjual 4/5 dari sisa itu di dalam negeri. Berapa persenkah hasil produksi yang masih sisa?"},
+    {"no": 95, "teks": "Jika suatu botol berisi anggur hanya 7/8 bagian dan harganya adalah Rp 84,-. Berapakah harga anggur itu jika botol itu berisi anggur ½ penuh?"},
+    {"no": 96, "teks": "Di dalam suatu keluarga setiap anak perempuan mempunyai jumlah saudara laki-laki yang sama dengan jumlah saudara perempuan dan setiap anak laki-laki mempunyai dua kali lebih banyak saudara perempuan dari pada saudara laki-laki. Berapa anak laki-lakikah yang terdapat dalam keluarga itu?"}
+  ]
+}

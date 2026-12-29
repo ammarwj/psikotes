@@ -1,0 +1,16 @@
+# Data pribadi peserta: jangan pernah masuk Git
+data/
+referensi/
+cadangan/
+cadangan.log
+*.db
+*.db-*
+*.pdf
+*.csv
+*.zip
+*.jpeg
+*.jpg
+
+node_modules/
+.env
+.DS_Store

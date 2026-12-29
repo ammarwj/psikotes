@@ -1,0 +1,27 @@
+{
+  "contoh": [
+    {"teks": "Seekor kuda mempunyai kesamaan terbanyak dengan seekor .....", "opsi": ["Kucing", "Bajing", "Keledai", "Lembu", "Anjing"], "kunci": "c"}
+  ],
+  "soal": [
+    {"no": 1, "teks": "Pengaruh seseorang terhadap orang lain seharusnya bergantung pada .....", "opsi": ["Kekuasaan", "Bujukan", "Kekayaan", "Keberanian", "Kewibawaan"]},
+    {"no": 2, "teks": "Lawannya “hemat” ialah", "opsi": ["Murah", "Kikir", "Boros", "Bernilai", "Kaya"]},
+    {"no": 3, "teks": "..... tidak termasuk cuaca", "opsi": ["Angin puyuh", "Halilintar", "Salju", "Gempa bumi", "Kabut"]},
+    {"no": 4, "teks": "Lawannya “setia” ialah .....", "opsi": ["Cinta", "Benci", "Persahabatan", "Khianat", "Permusuhan"]},
+    {"no": 5, "teks": "Seekor kuda selalu mempunyai .....", "opsi": ["Kandang", "Ladam", "Pelana", "Kuku", "Surai"]},
+    {"no": 6, "teks": "Seorang paman ..... lebih tua dari pada kemenakannya.", "opsi": ["Jarang", "Biasanya", "Selalu", "Tak pernah", "Kadang-kadang"]},
+    {"no": 7, "teks": "Pada jumlah yang sama, nilai kalori yang tertinggi terdapat pada .....", "opsi": ["Ikan", "Daging", "Lemak", "Tahu", "Sayuran"]},
+    {"no": 8, "teks": "Pada suatu pertandingan selalu terdapat .....", "opsi": ["Lawan", "Wasit", "Penonton", "Sorak", "Kemenangan"]},
+    {"no": 9, "teks": "Suatu pernyataan yang belum dipastikan dikatakan sebagai pernyataan yang .....", "opsi": ["Paradoks", "Tergesa-gesa", "Mempunyai arti rangkap", "Menyesatkan", "Hipotesis"]},
+    {"no": 10, "teks": "Pada sepatu selalu terdapat .....", "opsi": ["Kulit", "Sol", "Tali sepatu", "Gesper", "Lidah"]},
+    {"no": 11, "teks": "Suatu ..... tidak menyangkut persoalan pencegahan kecelakaan.", "opsi": ["Lampu lalu lintas", "Kacamata pelindung", "Kotak pppk", "Tanda peringatan", "Palang kereta api"]},
+    {"no": 12, "teks": "Mata uang dari Rp. 500- tahun 1991, garis tengahnya ialah ..... mm", "opsi": ["17", "29", "25", "24", "15"]},
+    {"no": 13, "teks": "Seseorang yang bersikap menyangsikan setiap kemajuan ialah seorang yang .....", "opsi": ["Demokratis", "Radikal", "Liberal", "Konservatif", "Anarkis"]},
+    {"no": 14, "teks": "Lawannya “tidak pernah” ialah .....", "opsi": ["Sering", "Kadang-kadang", "Jarang", "Berat", "Selalu"]},
+    {"no": 15, "teks": "Jarak antara Jakarta – Surabaya ialah kira-kira ..... km.", "opsi": ["650", "1000", "800", "756", "900"]},
+    {"no": 16, "teks": "Untuk dapat membuat nada yang rendah dan mendalam, kita memerlukan banyak .....", "opsi": ["Kekuatan", "Peranan", "Ayunan", "Berat", "Suara"]},
+    {"no": 17, "teks": "Ayah ..... lebih berpengalaman dari pada anaknya.", "opsi": ["Selalu", "Biasanya", "Jauh", "Jarang", "Pada dasarnya"]},
+    {"no": 18, "teks": "Di antara kota-kota yang berikut ini, maka kota ..... letaknya paling selatan.", "opsi": ["Jakarta", "Bandung", "Cirebon", "Semarang", "Surabaya"]},
+    {"no": 19, "teks": "Jika kita mengetahui jumlah persentase nomor-nomor lotere yang tidak menang, maka kita dapat menghitung .....", "opsi": ["Jumlah nomor yang menang", "Pajak lotere", "Kemungkinan menang", "Jumlah pengikut", "Tinggi keuntungan"]},
+    {"no": 20, "teks": "Seorang anak yang berumur 10 tahun tingginya rata-rata ..... cm.", "opsi": ["150", "130", "110", "105", "115"]}
+  ]
+}
